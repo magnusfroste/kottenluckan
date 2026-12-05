@@ -106,7 +106,7 @@ for (const fro of [1, 12345, 98765, 424242, (Date.now() % 100000)]) {
     }
   }
 }
-console.log(`Kontrollerade ${rundor} rundor (5 nivåer × 3 × frön).`);
+console.log(`Kontrollerade ${rundor} rundor (3 nivåer × 5 frön × 5 rundor).`);
 
 /* --- rösttäckning: varje menad replik har nyckel + mp3-fil --- */
 const app = fs.readFileSync(path.join(PUB, "app.js"), "utf8");
