@@ -210,10 +210,7 @@
       sag(u.regeltext);
       rita();
       S.idx++;
-      setTimeout(function () {
-        if (S.idx >= PER_NIVA) nivaKlar();
-        else { S.fel = 0; S.lastFel = null; S.visaRatt = false; kottenByt("glad"); rita(); }
-      }, 1500);
+      vidareNarRostenTystnar(1500);
     } else {
       S.fel++;
       S.lastFel = i;
@@ -226,16 +223,25 @@
         spar("hint");
         rita();
         S.idx++;
-        setTimeout(function () {
-          if (S.idx >= PER_NIVA) nivaKlar();
-          else { S.fel = 0; S.lastFel = null; S.visaRatt = false; kottenByt("glad"); rita(); }
-        }, 1800);
+        vidareNarRostenTystnar(1800);
       } else {
         fragaEl.textContent = "Titta noga på raden igen.";
         sag("Titta noga på raden igen.");
         rita();
       }
     }
+  }
+
+  /* vidare först när rösten har läst klart regeln (minst ms), och bara om barnet är kvar */
+  function vidareNarRostenTystnar(ms) {
+    var nr = S.idx, lista = S.lista;
+    setTimeout(function () {
+      window.__rostNar(function () {
+        if (S.idx !== nr || S.lista !== lista || S.skarm !== "spel") return;
+        if (S.idx >= PER_NIVA) nivaKlar();
+        else { S.fel = 0; S.lastFel = null; S.visaRatt = false; kottenByt("glad"); rita(); }
+      });
+    }, ms);
   }
 
   function nivaKlar() {
@@ -295,7 +301,6 @@
     try {
       if (!ljudkontext) ljudkontext = new (window.AudioContext || window.webkitAudioContext)();
       if (ljudkontext.state === "suspended") ljudkontext.resume();
-      if (window.__rostStart) window.__rostStart();
     } catch (e) { }
     startaNiva(1);
   });
