@@ -1,44 +1,52 @@
 # Kotten och luckan
 
-Kotten och luckan is a learning app for children on [Skolappar](https://www.skolappar.org).
+Kotten har en rad med kottar men en lucka saknas mitt i! Titta på mönstret och tryck på rätt kotte: ett mer varje gång, ett mindre, två mer, eller färg och form som byts varannan gång. Rätt svar ger en stjärna och regeln sägs högt. Tre nivåer, femton rundor.
 
-## Play it
+![Kotten och luckan](public/kort.png)
 
-**https://kottenluckan.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
-In the catalogue: https://www.skolappar.org/app/ (tilldelas vid godkännande)
+**Spela:** https://kottenluckan.skolappar.org · **På Skolappar:** [skolappar.org/app/kottenluckan](https://www.skolappar.org/app/kottenluckan) · öppen källkod (MIT)
 
-> En rad brickor följer ett mönster – men luckan sitter mitt i. Fyll luckan med rätt bricka:
-> talföljder där antalet ändras lika mycket varje gång, och mönster där färgen eller formen
-> byts varannan gång eller upprepas två gånger. Tre nivåer, fem luckor på varje.
+## Om appen
 
-## About Skolappar
+Kotten och luckan övar mönster och talföljder för åk 1–2 (Lgr22, matematik, MA.1-3.2.3 Enkla mönster i talföljder och enkla geometriska mönster samt hur de konstrueras, beskrivs och uttrycks).
 
-[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
-children, made by parents who build apps for their own children with their AI agents. The apps are open
-source: free to play, free to share and free to build on.
+Barnet ser en rad med kottar där en lucka saknas mitt i, och tre till fyra svarsbrickor. Raden följer en regel som syns i bilden: tal som växer med ett (1, 2, 3, …), minskar med ett (7, 6, 5, …), växer med två (2, 4, 6, …), eller en form-/färgregel (röd blå röd blå, två av varje, färg byts varannan gång).
 
-## Build your own
+Tre nivåer × fem rundor. Regelerna läggs in i ordning: först talföljder med ett, sedan färgregler, sedan större steg och längre rader. Rätt svar ger en stjärna, Kotten jublar och regeln sägs högt så att barnet hör MÖNSTRET, inte bara svaret. Fel svar kostar ingenting: Kotten funderar, barnet provar igen, och efter två försök visas regeln som text och luckan pulserar.
 
-Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
-build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
+Alla instruktioner är talade svenska och syns samtidigt som text, så appen fungerar med ljudet avstängt. Ingen läsning krävs för att spela. Röst: OmniVoice · CC BY-NC. Gratis, utan inloggning, annonser eller spårning.
 
-Publish the app wherever you like:
+## Läroplanen
 
-- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
-  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
-  pictures in Skolappar's style and AI of its own.
-- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
+Kotten och luckan följer Lgr22 och tränar det här centrala innehållet:
 
-## Lgr22
+- **Matematik, åk 1–3 – Algebra:** Enkla mönster i talföljder och enkla geometriska mönster samt hur de konstrueras, beskrivs och uttrycks. (MA.1-3.2.3)
 
-Matematik årskurs 1–3, Algebra: ”Enkla mönster i talföljder och enkla geometriska mönster samt hur de
-konstrueras, beskrivs och uttrycks.” (MA.1-3.2.3) — regeln sägs och skrivs efter varje svar.
+## Om Skolappar
+
+Kotten och luckan är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Kotten och luckan körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+cd public && python3 -m http.server 8080
+```
+
+Det finns också en `Dockerfile` för att köra appen i en container.
 
 ## Verify
 
 `node verify.cjs` — spelar igenom 75 rundor i en Node-VM och räknar om reglerna oberoende av
 generatorn, kontrollerar rösttäckning (mening → nyckel → mp3-fil) och att ingen talsyntes finns.
 
-## License
+## Bygg en egen app
 
-MIT – free to use, share and change. See [LICENSE](LICENSE).
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
